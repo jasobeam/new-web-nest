@@ -4,12 +4,15 @@ umask 077
 APP=/home/garciatropical/apps/garcias
 REPO=/home/garciatropical/repositories/new-web-nest
 VENV=/home/garciatropical/nodevenv/apps/garcias/24
+mkdir -p "$APP/tmp"
+exec >> "$APP/tmp/deploy.log" 2>&1
+echo "Deployment started: $(date -Is)"
+trap 'echo "ERROR: line $LINENO, exit $?"' ERR
+set -E
+echo "Checking application and Node environment"
 test -f "$APP/app.cjs"
 test -f "$APP/.output/server/index.mjs"
 test -f "$VENV/bin/activate"
-mkdir -p "$APP/tmp"
-exec > >(tee -a "$APP/tmp/deploy.log") 2>&1
-echo "Deployment started: $(date -Is)"
 # CloudLinux activation scripts may access unset variables.
 set +u
 source "$VENV/bin/activate"
@@ -32,12 +35,15 @@ cleanup() {
 }
 trap cleanup EXIT
 # Build from the committed snapshot outside the live application and Git checkout.
+echo "Preparing build snapshot"
 git -C "$REPO" archive HEAD | tar -xf - -C "$WORK"
 cd "$WORK"
+echo "Installing dependencies"
 npm install --include=dev --no-audit --no-fund
 npm audit --audit-level=high
 npx --no-install tsc --noEmit
 npm run test
+echo "Compiling Node server"
 NITRO_PRESET=node-server npm run build
 test -s .output/server/index.mjs
 test -d .output/public/assets
