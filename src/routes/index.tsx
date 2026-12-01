@@ -28,6 +28,20 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import coastImage from "@/assets/el-salvador-coast.jpg";
+import facadeImage from "@/assets/fachada.webp";
+import propertyPhoto01 from "@/assets/habitaciones (1).webp";
+import propertyPhoto02 from "@/assets/habitaciones (2).webp";
+import propertyPhoto03 from "@/assets/habitaciones (3).webp";
+import propertyPhoto11 from "@/assets/cocina (1).webp";
+import propertyPhoto12 from "@/assets/cocina (2).webp";
+import propertyPhoto13 from "@/assets/cocina (3).webp";
+import propertyPhoto21 from "@/assets/baño (1).webp";
+import propertyPhoto22 from "@/assets/baño (2).webp";
+import propertyPhoto31 from "@/assets/areas_verdes (1).webp";
+import propertyPhoto32 from "@/assets/areas_verdes (2).webp";
+import propertyPhoto33 from "@/assets/areas_verdes (3).webp";
+import propertyPhoto34 from "@/assets/areas_verdes (4).webp";
+import propertyPhoto42 from "@/assets/cochera (2).webp";
 import houseLogo from "@/assets/garcias-tropical-house-logo.png.asset.json";
 import {
   nightlyRateForDate,
@@ -72,6 +86,14 @@ const amenities = [
   { icon: CookingPot, title: "Cocina equipada", detail: "Electrodomésticos y utensilios." },
   { icon: Tv, title: "Sala para compartir", detail: "Aire acondicionado y cable satelital." },
   { icon: PawPrint, title: "Mascotas bienvenidas", detail: "Consulta las restricciones." },
+];
+
+const propertyGallery = [
+  { title: "Habitaciones", detail: "Cuatro camas por habitación.", images: [propertyPhoto01, propertyPhoto02, propertyPhoto03] },
+  { title: "Cocina equipada", detail: "Electrodomésticos y utensilios.", images: [propertyPhoto11, propertyPhoto12, propertyPhoto13] },
+  { title: "Baños", detail: "Dos completos y uno social.", images: [propertyPhoto21, propertyPhoto22] },
+  { title: "Áreas verdes", detail: "Espacios al aire libre.", images: [propertyPhoto31, propertyPhoto32, propertyPhoto33, propertyPhoto34] },
+  { title: "Cochera", detail: "Espacio para vehículos.", images: [propertyPhoto42] },
 ];
 
 const houseFeatures = [
@@ -204,6 +226,10 @@ function HomePage() {
           <p className="fine-print intro-footnote">*Tiempo aproximado compartido por el propietario; puede variar según la ruta y el tráfico.</p>
         </section>
 
+        <figure className="property-facade">
+          <img src={facadeImage} alt="Fachada de Garcia’s Tropical House" loading="lazy" decoding="async" />
+        </figure>
+
         <section className="amenities-section" id="comodidades">
           <div className="section-shell">
             <div className="section-heading section-heading-row">
@@ -213,6 +239,22 @@ function HomePage() {
               </div>
               <p>Haz planes para el día y deja que la casa se encargue del descanso.</p>
             </div>
+          </div>
+          <div className="property-gallery" aria-label="Fotografías de las instalaciones">
+            {propertyGallery.map(({ title, detail, images }) => (
+              <article className="property-gallery-group" key={title}>
+                <div className="property-gallery-heading"><h3>{title}</h3><p>{detail}</p></div>
+                <div className="property-gallery-photos" data-count={images.length}>
+                  {images.map((src, index) => (
+                    <a href={src} target="_blank" rel="noopener noreferrer" key={src} aria-label={`Ver foto ${index + 1} de ${title} (nueva pestaña)`}>
+                      <img src={src} alt={`${title} de Garcia’s Tropical House, foto ${index + 1}`} loading="lazy" decoding="async" />
+                    </a>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="section-shell">
             <div className="amenity-grid">
               {amenities.map(({ icon: Icon, title, detail }, index) => (
                 <article className="amenity-item" key={title}>

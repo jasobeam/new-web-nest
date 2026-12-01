@@ -1645,3 +1645,24 @@ html {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Property photography */
+.property-facade { margin: 0; background: var(--secondary); }
+.property-facade img { display: block; width: 100%; height: clamp(280px, 47vw, 680px); object-fit: cover; object-position: center; }
+.property-gallery { width: 100%; padding: 0 clamp(1rem, 3vw, 3rem); margin: 3.2rem auto 0; display: grid; gap: 2.6rem; }
+.property-gallery-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem 1.2rem; margin-bottom: .85rem; }
+.property-gallery-heading h3 { margin: 0; font-size: clamp(1.3rem, 2.5vw, 2rem); font-weight: 600; }
+.property-gallery-heading p { margin: 0; font-size: .9rem; }
+.property-gallery-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; }
+.property-gallery-photos[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.property-gallery-photos[data-count="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.property-gallery-photos[data-count="1"] { grid-template-columns: minmax(0, 1fr); }
+.property-gallery-photos a { display: block; overflow: hidden; border-radius: .35rem; background: var(--background); }
+.property-gallery-photos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .3s ease; }
+.property-gallery-photos[data-count="1"] img { aspect-ratio: 16 / 7; object-fit: contain; }
+.property-gallery-photos a:hover img { transform: scale(1.025); }
+.property-gallery-photos a:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+@media (max-width: 820px) { .property-gallery-photos[data-count="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .property-gallery { margin-top: 2rem; gap: 1.8rem; } .property-gallery-photos, .property-gallery-photos[data-count="2"], .property-gallery-photos[data-count="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } .property-gallery-photos[data-count="3"] a:first-child { grid-column: 1 / -1; } .property-gallery-photos[data-count="1"] img { aspect-ratio: 4 / 3; } }
+@media (prefers-reduced-motion: reduce) { .property-gallery-photos img { transition: none; } }
