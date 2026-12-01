@@ -42,12 +42,19 @@ test -f "$WORK/package.json"
 # CloudLinux may export a prefix pointing to the application's virtualenv.
 unset npm_config_prefix NPM_CONFIG_PREFIX npm_config_local_prefix NPM_CONFIG_LOCAL_PREFIX
 unset npm_config_global NPM_CONFIG_GLOBAL
+export RAYON_NUM_THREADS=1
+export UV_THREADPOOL_SIZE=1
+export GOMAXPROCS=1
+export TOKIO_WORKER_THREADS=1
+export NODE_OPTIONS="${NODE_OPTIONS:+$NODE_OPTIONS }--v8-pool-size=1"
 echo "Build directory: $WORK"
+echo "Worker pools limited to one thread"
 echo "Installing dependencies"
 npm --prefix "$WORK" --global=false install --include=dev --no-audit --no-fund
 npm --prefix "$WORK" --global=false audit --audit-level=high
 node "$WORK/node_modules/typescript/bin/tsc" --noEmit
-npm --prefix "$WORK" --global=false run test
+echo "Running tests with one worker"
+npm --prefix "$WORK" --global=false run test -- --maxWorkers=1 --no-file-parallelism
 echo "Compiling Node server"
 NITRO_PRESET=node-server npm --prefix "$WORK" --global=false run build
 test -s .output/server/index.mjs
