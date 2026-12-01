@@ -38,13 +38,18 @@ trap cleanup EXIT
 echo "Preparing build snapshot"
 git -C "$REPO" archive HEAD | tar -xf - -C "$WORK"
 cd "$WORK"
+test -f "$WORK/package.json"
+# CloudLinux may export a prefix pointing to the application's virtualenv.
+unset npm_config_prefix NPM_CONFIG_PREFIX npm_config_local_prefix NPM_CONFIG_LOCAL_PREFIX
+unset npm_config_global NPM_CONFIG_GLOBAL
+echo "Build directory: $WORK"
 echo "Installing dependencies"
-npm install --include=dev --no-audit --no-fund
-npm audit --audit-level=high
-npx --no-install tsc --noEmit
-npm run test
+npm --prefix "$WORK" --global=false install --include=dev --no-audit --no-fund
+npm --prefix "$WORK" --global=false audit --audit-level=high
+node "$WORK/node_modules/typescript/bin/tsc" --noEmit
+npm --prefix "$WORK" --global=false run test
 echo "Compiling Node server"
-NITRO_PRESET=node-server npm run build
+NITRO_PRESET=node-server npm --prefix "$WORK" --global=false run build
 test -s .output/server/index.mjs
 test -d .output/public/assets
 node -e 'const p=require("./.output/nitro.json").preset; if (!["node-server","node_server","node"].includes(p)) throw new Error("Unexpected Nitro preset: "+p)'
