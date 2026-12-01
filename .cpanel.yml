@@ -1,0 +1,4 @@
+---
+deployment:
+  tasks:
+    - /bin/bash /home/garciatropical/repositories/new-web-nest/scripts/deploy-cpanel.sh
